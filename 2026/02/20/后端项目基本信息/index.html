@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html 
+	lang="zh-CN">
+	<head>
+		<meta charset="UTF-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		
+<link rel="stylesheet" href="/css/layout.css">
+
+		
+		<title> 基于lot校园安防系统的后端项目学习笔记 -  Hexo</title>
+		<!-- <link rel="stylesheet" href="https://unpkg.com/mdui@1.0.2/dist/css/mdui.min.css" /> -->
+		<!-- <script src="https://unpkg.com/mdui@1.0.2/dist/js/mdui.min.js"></script> -->
+		
+<link rel="stylesheet" href="/lib/mdui/mdui.min.css">
+
+		
+<script src="/lib/mdui/mdui.min.js"></script>
+
+		<!-- lazyload -->
+		
+<script src="/lib/lazysizes.js"></script>
+
+		<!-- smooth-scrolling -->
+		
+<script src="/lib/smooth-scrolling.js"></script>
+
+		<!-- highlight -->
+		
+<link rel="stylesheet" href="/lib/highlight/atom-one-dark.min.css">
+
+		
+<script src="/lib/highlight/highlight.min.js"></script>
+
+		<!-- 预置 kiraicon -->
+		
+<link rel="stylesheet" href="/lib/iconfont/iconfont.css">
+
+		
+		<link
+			rel="shortcut icon"
+			href="https://kira.host/assets/Pictures/Others/116359b4ccf19917.jpg"
+			type="image/png"
+		/>
+		
+<link rel="stylesheet" href="/deps/css/APlayer.min.css">
+
+		
+		
+<script src="/deps/js/APlayer.min.js"></script>
+<script src="/deps/js/Meting.min.js"></script>
+
+	<meta name="generator" content="Hexo 8.1.1"></head>
+
+	<body>
+		<div
+			class="kira-background"
+			style="background-image: url('/photo/E7yUjsZVUAIMR82.jpeg')"
+		></div>
+		<div class="kira-header">
+    <a
+        class="kira-drawer-button mdui-ripple"
+        title="导航栏"
+        onclick="document.querySelector('.kira-sidebar-modal').classList.add('show');document.querySelector('.kira-sidebar#sidebar').classList.add('show');"
+    >
+        <i class="kirafont icon-menu"></i>
+    </a>
+    <a href="/" title="Hexo">
+        <img
+			src="/photo/b_cc3c8c84e53caa759aed11a998da9667.jpg"
+			alt="heyu-233"
+		/>
+    </a>
+</div>
+		<div class="kira-body">
+			<div class="kira-sidebar" id="sidebar">
+	<div class="kira-avatar mdui-ripple">
+		<a href="/photo/b_cc3c8c84e53caa759aed11a998da9667.jpg" title="heyu-233">
+			<img
+				src="/photo/b_cc3c8c84e53caa759aed11a998da9667.jpg"
+				alt="heyu-233"
+			/>
+		</a>
+	</div>
+	<div class="kira-count">
+		<div><span>文章</span>4</div>
+		<div><span>标签</span>7</div>
+		<div><span>分类</span>3</div>
+	</div>
+	<div class="kira-list">
+		
+		<a
+			class="kira-list-item mdui-ripple false"
+			href="/"
+			title="回到首页"
+		>
+			<i
+				class="kirafont
+					
+						icon-home
+					"
+			></i>
+			<div class="kira-list-item-content">
+				回到首页
+			</div>
+		</a>
+		
+		<a
+			class="kira-list-item mdui-ripple false"
+			href="/archive.html"
+			title="文章归档"
+		>
+			<i
+				class="kirafont
+					
+						icon-container
+					"
+			></i>
+			<div class="kira-list-item-content">
+				文章归档
+			</div>
+		</a>
+		
+		<a
+			class="kira-list-item mdui-ripple false"
+			href="/about.html"
+			title="关于本人"
+		>
+			<i
+				class="kirafont
+					
+						icon-user
+					"
+			></i>
+			<div class="kira-list-item-content">
+				关于本人
+			</div>
+		</a>
+		
+		<a
+			class="kira-list-item mdui-ripple false"
+			href="/friends.html"
+			title="我的朋友"
+		>
+			<i
+				class="kirafont
+					
+						icon-team
+					"
+			></i>
+			<div class="kira-list-item-content">
+				我的朋友
+			</div>
+		</a>
+		
+	</div>
+	<aside id="kira-sidebar">
+		
+			<div class="kira-widget-wrap">
+	<div class="kira-widget kira-social">
+		
+			<a
+				class="mdui-ripple"
+				href="tencent://AddContact/?fromId=45&fromSubId=1&subcmd=all&uin=<去掉尖括号后填上你的QQ号>&website=www.oicqzone.com"
+				target="_blank"
+				mdui-tooltip="{content: 'QQ'}"
+				style="color: rgb(49, 174, 255); background-color: rgba(49, 174, 255, .1);"
+			>
+				<i
+					class="kirafont
+					
+						icon-QQ
+					"
+				></i>
+			</a>
+		
+			<a
+				class="mdui-ripple"
+				href="https://space.bilibili.com/<改成你的B站uid>"
+				target="_blank"
+				mdui-tooltip="{content: '哔哩哔哩'}"
+				style="color: rgb(231, 106, 141); background-color: rgba(231, 106, 141, .15);"
+			>
+				<i
+					class="kirafont
+					
+						icon-bilibili
+					"
+				></i>
+			</a>
+		
+			<a
+				class="mdui-ripple"
+				href="https://github.com/<你的github id>/"
+				target="_blank"
+				mdui-tooltip="{content: 'GitHub'}"
+				style="color: rgb(25, 23, 23); background-color: rgba(25, 23, 23, .15);"
+			>
+				<i
+					class="kirafont
+					
+						icon-github
+					"
+				></i>
+			</a>
+		
+			<a
+				class="mdui-ripple"
+				href="https://gitee.com/<你的gitee id>"
+				target="_blank"
+				mdui-tooltip="{content: 'Gitee'}"
+				style="color: rgb(165, 15, 15); background-color: rgba(165, 15, 15, .15);"
+			>
+				<i
+					class="kirafont
+					
+						icon-gitee
+					"
+				></i>
+			</a>
+		
+	</div>
+</div>
+
+		
+			
+  <div class="kira-widget-wrap">
+    <h3 class="kira-widget-title">分类</h3>
+    <div class="kira-widget">
+      <ul class="category-list">
+        
+        
+
+        
+          <li class="category-list-item">
+            <a class="category-list-link" href="/categories/前后端系统/">
+              前后端系统
+            </a>
+            <span class="category-list-count">2</span>
+          </li>
+        
+          <li class="category-list-item">
+            <a class="category-list-link" href="/categories/通讯协议/">
+              通讯协议
+            </a>
+            <span class="category-list-count">1</span>
+          </li>
+        
+          <li class="category-list-item">
+            <a class="category-list-link" href="/categories/面试/">
+              面试
+            </a>
+            <span class="category-list-count">1</span>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+
+		
+			
+	<div class="kira-widget-wrap">
+		<div id="randomtagcloud" class="kira-widget tagcloud kira-rainbow">
+			<a href="/tags/c/" style="font-size: 20px;">c</a> <a href="/tags/c/" style="font-size: 10px;">c++</a> <a href="/tags/http/" style="font-size: 10px;">http</a> <a href="/tags/java/" style="font-size: 10px;">java</a> <a href="/tags/mqtt/" style="font-size: 20px;">mqtt</a> <a href="/tags/vue/" style="font-size: 10px;">vue</a> <a href="/tags/%E9%9D%A2%E8%AF%95/" style="font-size: 20px;">面试</a>
+		</div>
+		
+	</div>
+
+
+		
+			
+	<div class="kira-widget-wrap">
+		<h3 class="kira-widget-title">
+			文章归档
+		</h3>
+		<div class="kira-widget">
+			<ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/">2026</a><span class="archive-list-count">4</span></li></ul>
+		</div>
+	</div>
+
+
+		
+	</aside>
+
+</div>
+<div
+	class="kira-sidebar-modal"
+	id="sidebar-modal"
+	onclick="(function(self) {
+		self.classList.remove('show');
+		document.querySelector('.kira-sidebar.show#sidebar').classList.remove('show');
+	})(this)"
+></div>
+			<div class="kira-content">
+				<div id="kira-top-header"></div>
+				<div class="kira-main-content">
+					
+<link rel="stylesheet" href="/css/kira-image.css">
+
+
+<script src="/js/kira-image.js"></script>
+
+<div class="kira-image">
+    <div class="kira-image-modal">
+        <div class="kira-image-header">
+            <div class="kira-image-counter"></div>
+            <div class="kira-image-title"></div>
+            <div class="kira-image-operation">
+                <div class="kira-image-operation-button" id="kira-image-operation-button-zoom">
+                    <i class="kirafont icon-zoom-in"></i>
+                </div>
+                <div class="kira-image-operation-button" id="kira-image-operation-button-close">
+                    <i class="kirafont icon-close"></i>
+                </div>
+            </div>
+        </div>
+        <div class="kira-image-container">
+            <div class="kira-image-prev-button-panel">
+                <div class="kira-image-exchange-button">
+                    <i class="kirafont icon-left"></i>
+                </div>
+            </div>
+            <div class="kira-image-list">
+                <div class="kira-image-prev">
+                    <img />
+                </div>
+                <div class="kira-image-now">
+                    <img />
+                </div>
+                <div class="kira-image-next">
+                    <img />
+                </div>
+            </div>
+            <div class="kira-image-next-button-panel">
+                <div class="kira-image-exchange-button">
+                    <i class="kirafont icon-right"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+	
+<link rel="stylesheet" href="/css/kira-code-copy.css">
+
+	
+<script src="/js/kira-code-copy.js"></script>
+
+
+<div class="kira-post">
+	<article>
+		
+		<div class="kira-post-cover">
+			<img
+				data-src="/photo/前后端系统.png"
+				data-sizes="auto"
+				alt="基于lot校园安防系统的后端项目学习笔记"
+				class="lazyload kira-post-cover-image disabled-kira-image"
+			/>
+			<h1>基于lot校园安防系统的后端项目学习笔记</h1>
+		</div>
+		
+		<div class="kira-post-meta kira-rainbow" style="margin:10px 0!important;">
+			<a><i class="kirafont icon-calendar-fill"></i>2026年02月20日</a>
+			<a><i class="kirafont icon-edit-fill"></i>1.8k 字</a>
+			<a><i class="kirafont icon-time-circle-fill"></i>大概 7 分钟</a>
+		</div>
+		<html><head></head><body><h1><span id="%F0%9F%8E%93-iot%E6%A0%A1%E5%9B%AD%E5%AE%89%E9%98%B2%E7%B3%BB%E7%BB%9F---%E5%90%8E%E7%AB%AF%E9%A1%B9%E7%9B%AE%E4%BB%8B%E7%BB%8D">🎓 IoT校园安防系统 - 后端项目介绍</span></h1><h2><span id="%F0%9F%93%8B-%E9%A1%B9%E7%9B%AE%E6%A6%82%E8%BF%B0">📋 项目概述</span></h2><p>这是一个<strong>基于Spring Boot的IoT校园安防系统网络层后端</strong>，作为你的毕业设计项目。该系统集成了<strong>边缘计算</strong>、<strong>YOLOv8目标检测</strong>、<strong>MQTT物联网通信</strong>和<strong>实时告警</strong>等功能。</p>
+<h2><span id="%F0%9F%8F%97%EF%B8%8F-%E7%B3%BB%E7%BB%9F%E6%9E%B6%E6%9E%84">🏗️ 系统架构</span></h2><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br></pre></td><td class="code"><pre><span class="line">┌─────────────────────────────────────────────────────────────────┐</span><br><span class="line">│                        前端（Web/移动端）                        │</span><br><span class="line">│  - 实时视频监控                                                 │</span><br><span class="line">│  - 告警通知                                                     │</span><br><span class="line">│  - 数据分析展示                                                 │</span><br><span class="line">└─────────────────────────────────────────────────────────────────┘</span><br><span class="line">                              │</span><br><span class="line">                              │ HTTP/WebSocket/SSE</span><br><span class="line">                              ↓</span><br><span class="line">┌─────────────────────────────────────────────────────────────────┐</span><br><span class="line">│                 Spring Boot 后端                      │</span><br><span class="line">│  - 用户认证与授权（JWT）                                        │</span><br><span class="line">│  - 摄像头管理                                                    │</span><br><span class="line">│  - 可疑行为记录                                                  │</span><br><span class="line">│  - 告警管理                                                      │</span><br><span class="line">│  - 数据分析                                                      │</span><br><span class="line">│  - MQTT 消息处理（新增）                                        │</span><br><span class="line">└─────────────────────────────────────────────────────────────────┘</span><br><span class="line">                              │</span><br><span class="line">                              │ MQTT</span><br><span class="line">                              ↓</span><br><span class="line">┌─────────────────────────────────────────────────────────────────┐</span><br><span class="line">│                    Mosquitto MQTT Broker                        │</span><br><span class="line">│  (运行在Ubuntu虚拟机上)                                          │</span><br><span class="line">└─────────────────────────────────────────────────────────────────┘</span><br><span class="line">                              │</span><br><span class="line">                              │ MQTT</span><br><span class="line">                              ↓</span><br><span class="line">┌─────────────────────────────────────────────────────────────────┐</span><br><span class="line">│                  边缘计算设备（Ubuntu虚拟机）                     │</span><br><span class="line">│  - YOLOv8 目标检测                                              │</span><br><span class="line">│  - 实时视频分析                                                  │</span><br><span class="line">│  - MQTT 消息收发                                                │</span><br><span class="line">└─────────────────────────────────────────────────────────────────┘</span><br></pre></td></tr></tbody></table></figure>
+
+<h2><span id="%F0%9F%93%81-%E9%A1%B9%E7%9B%AE%E7%BB%93%E6%9E%84">📁 项目结构</span></h2><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br></pre></td><td class="code"><pre><span class="line">end_part/</span><br><span class="line">├── src/</span><br><span class="line">│   ├── main/</span><br><span class="line">│   │   ├── java/com/example/end_part/</span><br><span class="line">│   │   │   ├── config/                    # 配置类</span><br><span class="line">│   │   │   │   ├── JwtAuthenticationFilter.java   # JWT认证过滤器</span><br><span class="line">│   │   │   │   ├── MqttConfig.java                # MQTT配置（新增）</span><br><span class="line">│   │   │   │   ├── SecurityConfig.java            # 安全配置</span><br><span class="line">│   │   │   │   └── WebSocketConfig.java           # WebSocket配置</span><br><span class="line">│   │   │   ├── controller/                # 控制器层</span><br><span class="line">│   │   │   │   ├── AuthController.java           # 认证接口</span><br><span class="line">│   │   │   │   ├── CameraController.java         # 摄像头管理</span><br><span class="line">│   │   │   │   ├── BehaviorController.java       # 可疑行为管理</span><br><span class="line">│   │   │   │   ├── AlertController.java          # 告警管理</span><br><span class="line">│   │   │   │   ├── AnalyticsController.java      # 数据分析</span><br><span class="line">│   │   │   │   ├── EdgeController.java           # 边缘设备控制（新增）</span><br><span class="line">│   │   │   │   └── ...</span><br><span class="line">│   │   │   ├── dto/                     # 数据传输对象</span><br><span class="line">│   │   │   ├── entity/                  # 实体类（数据库表映射）</span><br><span class="line">│   │   │   │   ├── User.java               # 用户</span><br><span class="line">│   │   │   │   ├── Camera.java             # 摄像头</span><br><span class="line">│   │   │   │   ├── Behavior.java           # 可疑行为</span><br><span class="line">│   │   │   │   └── Alert.java              # 告警</span><br><span class="line">│   │   │   ├── mapper/                  # MyBatis数据访问层</span><br><span class="line">│   │   │   ├── service/                 # 业务逻辑层</span><br><span class="line">│   │   │   │   └── MqttMessageService.java     # MQTT消息处理（新增）</span><br><span class="line">│   │   │   └── utils/                   # 工具类</span><br><span class="line">│   │   └── resources/</span><br><span class="line">│   │       ├── db/init.sql              # 数据库初始化脚本</span><br><span class="line">│   │       └── application.properties    # 配置文件</span><br><span class="line">└── pom.xml                                # Maven依赖配置</span><br></pre></td></tr></tbody></table></figure>
+
+<h2><span id="%F0%9F%9B%A0%EF%B8%8F-%E6%8A%80%E6%9C%AF%E6%A0%88">🛠️ 技术栈</span></h2><table>
+<thead>
+<tr>
+<th>技术</th>
+<th>版本</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Java</td>
+<td>17</td>
+<td>编程语言</td>
+</tr>
+<tr>
+<td>Spring Boot</td>
+<td>4.0.2</td>
+<td>应用框架</td>
+</tr>
+<tr>
+<td>Spring Security</td>
+<td>-</td>
+<td>安全认证</td>
+</tr>
+<tr>
+<td>MyBatis</td>
+<td>4.0.1</td>
+<td>ORM框架</td>
+</tr>
+<tr>
+<td>MySQL</td>
+<td>-</td>
+<td>生产环境数据库</td>
+</tr>
+<tr>
+<td>JWT</td>
+<td>0.9.1</td>
+<td>身份认证</td>
+</tr>
+<tr>
+<td>Eclipse Paho</td>
+<td>1.2.5</td>
+<td>MQTT客户端（新增）</td>
+</tr>
+<tr>
+<td>Lombok</td>
+<td>-</td>
+<td>简化代码</td>
+</tr>
+</tbody></table>
+<h2><span id="%F0%9F%97%84%EF%B8%8F-%E6%95%B0%E6%8D%AE%E5%BA%93%E8%AE%BE%E8%AE%A1">🗄️ 数据库设计</span></h2><h3><span id="%E6%A0%B8%E5%BF%83%E6%95%B0%E6%8D%AE%E8%A1%A8">核心数据表</span></h3><ol>
+<li><p><strong>users</strong> - 用户表</p>
+<ul>
+<li>用户管理、登录注册</li>
+</ul>
+</li>
+<li><p><strong>cameras</strong> - 摄像头表</p>
+<ul>
+<li>摄像头信息、IP地址、位置、状态</li>
+</ul>
+</li>
+<li><p><strong>behaviors</strong> - 可疑行为表</p>
+<ul>
+<li>YOLOv8检测到的可疑行为记录</li>
+<li>包含置信度、图片、时间戳</li>
+</ul>
+</li>
+<li><p><strong>alerts</strong> - 告警表</p>
+<ul>
+<li>基于可疑行为生成的告警</li>
+<li>告警级别、处理状态</li>
+</ul>
+</li>
+<li><p><strong>alert_settings</strong> - 告警设置表</p>
+<ul>
+<li>告警通知配置</li>
+</ul>
+</li>
+</ol>
+<h2><span id="%F0%9F%94%91-%E6%A0%B8%E5%BF%83%E5%8A%9F%E8%83%BD%E6%A8%A1%E5%9D%97">🔑 核心功能模块</span></h2><h3><span id="1-%E7%94%A8%E6%88%B7%E8%AE%A4%E8%AF%81%E4%B8%8E%E6%8E%88%E6%9D%83">1. 用户认证与授权</span></h3><ul>
+<li>登录/注册</li>
+<li>JWT Token认证</li>
+<li>权限管理（ADMIN/USER）</li>
+</ul>
+<h3><span id="2-%E6%91%84%E5%83%8F%E5%A4%B4%E7%AE%A1%E7%90%86">2. 摄像头管理</span></h3><ul>
+<li>摄像头列表管理</li>
+<li>直播流获取</li>
+<li>状态监控</li>
+</ul>
+<h3><span id="3-%E5%8F%AF%E7%96%91%E8%A1%8C%E4%B8%BA%E7%AE%A1%E7%90%86">3. 可疑行为管理</span></h3><ul>
+<li>行为记录查询</li>
+<li>实时推送（SSE）</li>
+<li>图片证据保存</li>
+</ul>
+<h3><span id="4-%E5%91%8A%E8%AD%A6%E7%AE%A1%E7%90%86">4. 告警管理</span></h3><ul>
+<li>告警列表</li>
+<li>告警处理</li>
+<li>告警搜索</li>
+</ul>
+<h3><span id="5-%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90">5. 数据分析</span></h3><ul>
+<li>行为类型分布</li>
+<li>每日告警统计</li>
+<li>区域热力图</li>
+</ul>
+<h3><span id="6-mqtt%E7%89%A9%E8%81%94%E7%BD%91%E9%80%9A%E4%BF%A1%E6%96%B0%E5%A2%9E%E2%AD%90">6. MQTT物联网通信（新增）⭐</span></h3><ul>
+<li><strong>边缘设备连接</strong>：Ubuntu虚拟机通过MQTT连接后端</li>
+<li><strong>双向通信</strong>：<ul>
+<li>后端 → 边缘设备：发送控制指令</li>
+<li>边缘设备 → 后端：发送检测结果</li>
+</ul>
+</li>
+<li><strong>消息主题</strong>：<ul>
+<li><code>edge/#</code>：边缘设备相关消息</li>
+<li><code>edge/detection/results</code>：检测结果</li>
+<li><code>edge/control/start</code>：启动检测指令</li>
+</ul>
+</li>
+</ul>
+<h2><span id="%F0%9F%94%8C-mqtt%E9%80%9A%E4%BF%A1%E6%B5%81%E7%A8%8B">🔌 MQTT通信流程</span></h2><h3><span id="%E8%BE%B9%E7%BC%98%E8%AE%BE%E5%A4%87-%E2%86%92-%E5%90%8E%E7%AB%AF">边缘设备 → 后端</span></h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">Ubuntu虚拟机（YOLOv8检测）</span><br><span class="line">    ↓</span><br><span class="line">MQTT发布：edge/detection/results</span><br><span class="line">    ↓</span><br><span class="line">Mosquitto Broker</span><br><span class="line">    ↓</span><br><span class="line">Spring Boot后端订阅</span><br><span class="line">    ↓</span><br><span class="line">MqttMessageService处理</span><br><span class="line">    ↓</span><br><span class="line">保存到数据库 + 前端推送</span><br></pre></td></tr></tbody></table></figure>
+
+<h3><span id="%E5%90%8E%E7%AB%AF-%E2%86%92-%E8%BE%B9%E7%BC%98%E8%AE%BE%E5%A4%87">后端 → 边缘设备</span></h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">Web前端发送控制指令</span><br><span class="line">    ↓</span><br><span class="line">EdgeController接收</span><br><span class="line">    ↓</span><br><span class="line">MQTT发布：edge/control/start</span><br><span class="line">    ↓</span><br><span class="line">Mosquitto Broker</span><br><span class="line">    ↓</span><br><span class="line">Ubuntu虚拟机订阅</span><br><span class="line">    ↓</span><br><span class="line">执行相应操作</span><br></pre></td></tr></tbody></table></figure>
+
+<h2><span id="%F0%9F%9A%80-api%E6%8E%A5%E5%8F%A3%E6%A6%82%E8%A7%88">🚀 API接口概览</span></h2><h3><span id="%E8%AE%A4%E8%AF%81%E6%8E%A5%E5%8F%A3">认证接口</span></h3><ul>
+<li><code>POST /api/auth/login</code> - 用户登录</li>
+<li><code>POST /api/auth/register</code> - 用户注册</li>
+</ul>
+<h3><span id="%E6%91%84%E5%83%8F%E5%A4%B4%E6%8E%A5%E5%8F%A3">摄像头接口</span></h3><ul>
+<li><code>GET /api/cameras</code> - 获取摄像头列表</li>
+<li><code>GET /api/cameras/{id}/stream</code> - 获取直播流</li>
+</ul>
+<h3><span id="%E8%A1%8C%E4%B8%BA%E6%8E%A5%E5%8F%A3">行为接口</span></h3><ul>
+<li><code>GET /api/behaviors</code> - 获取可疑行为列表</li>
+<li><code>GET /api/behaviors/stream</code> - 实时推送</li>
+</ul>
+<h3><span id="%E5%91%8A%E8%AD%A6%E6%8E%A5%E5%8F%A3">告警接口</span></h3><ul>
+<li><code>GET /api/alerts</code> - 获取告警列表</li>
+<li><code>POST /api/alerts/{id}/process</code> - 处理告警</li>
+</ul>
+<h3><span id="%E8%BE%B9%E7%BC%98%E8%AE%BE%E5%A4%87%E6%8E%A5%E5%8F%A3%E6%96%B0%E5%A2%9E">边缘设备接口（新增）</span></h3><ul>
+<li><code>GET/POST /api/edge/control/start</code> - 启动检测</li>
+<li><code>GET/POST /api/edge/control/stop</code> - 停止检测</li>
+</ul>
+<h2><span id="%F0%9F%93%8A-%E6%AF%95%E8%AE%BE%E4%BA%AE%E7%82%B9">📊 毕设亮点</span></h2><ol>
+<li><strong>边缘计算</strong>：在Ubuntu虚拟机上运行YOLOv8，减轻后端压力</li>
+<li><strong>MQTT物联网通信</strong>：实现设备与后端的实时双向通信</li>
+<li><strong>实时告警</strong>：检测到可疑行为立即告警</li>
+<li><strong>完整的权限体系</strong>：JWT认证 + Spring Security</li>
+<li><strong>数据分析</strong>：提供多维度的安防数据分析</li>
+</ol>
+<h2><span id="1%EF%B8%8F%E2%83%A3-%E9%A1%B9%E7%9B%AE%E6%9C%80%E6%A0%B8%E5%BF%83%E7%9A%84%E4%BB%A3%E7%A0%81%E6%A8%A1%E5%9D%97">1️⃣ 项目最核心的代码模块</span></h2><h3><span id="%F0%9F%8E%AF-%E6%A0%B8%E5%BF%83%E4%BB%A3%E7%A0%81%E4%BD%8D%E7%BD%AE">🎯 核心代码位置</span></h3><table>
+<thead>
+<tr>
+<th>模块</th>
+<th>文件路径</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>入口</strong></td>
+<td><code>EndPartApplication.java</code></td>
+<td>Spring Boot 应用启动入口</td>
+</tr>
+<tr>
+<td><strong>配置</strong></td>
+<td><code>application.properties</code></td>
+<td>数据库、MQTT、JWT等配置</td>
+</tr>
+<tr>
+<td><strong>控制器</strong></td>
+<td><code>controller/</code> 目录</td>
+<td>所有对外API接口</td>
+</tr>
+<tr>
+<td><strong>服务层</strong></td>
+<td><code>service/</code> 目录</td>
+<td>业务逻辑核心</td>
+</tr>
+<tr>
+<td><strong>数据层</strong></td>
+<td><code>mapper/</code> 目录</td>
+<td>数据库操作</td>
+</tr>
+<tr>
+<td><strong>实体</strong></td>
+<td><code>entity/</code> 目录</td>
+<td>数据模型</td>
+</tr>
+</tbody></table>
+<h3><span id="%E2%AD%90-%E4%B8%8E%E5%89%8D%E7%AB%AF%E5%AF%B9%E6%8E%A5%E6%9C%80%E6%A0%B8%E5%BF%83%E7%9A%84%E6%96%87%E4%BB%B6">⭐ 与前端对接最核心的文件</span></h3><p><strong>重点关注 <code>controller/</code> 目录</strong> - 这是前端直接调用的地方！</p>
+<hr>
+<h2><span id="2%EF%B8%8F%E2%83%A3-%E6%8E%A7%E5%88%B6%E5%99%A8%E5%B1%82%E6%98%AF%E6%80%8E%E4%B9%88%E8%A2%AB%E8%B0%83%E7%94%A8%E7%9A%84">2️⃣ 控制器层是怎么被调用的？</span></h2><p>让我用一个具体的例子说明：</p>
+<h3><span id="%F0%9F%93%A1-%E5%AE%8C%E6%95%B4%E7%9A%84%E8%B0%83%E7%94%A8%E6%B5%81%E7%A8%8B">📡 完整的调用流程</span></h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line">前端发起请求</span><br><span class="line">    ↓</span><br><span class="line">URL: http://localhost:8080/api/cameras</span><br><span class="line">    ↓</span><br><span class="line">Spring Boot 接收请求</span><br><span class="line">    ↓</span><br><span class="line">找到匹配的 Controller: CameraController</span><br><span class="line">    ↓</span><br><span class="line">执行对应的方法: getCameras()</span><br><span class="line">    ↓</span><br><span class="line">调用 Service 层: CameraService</span><br><span class="line">    ↓</span><br><span class="line">调用 Mapper 层: CameraMapper</span><br><span class="line">    ↓</span><br><span class="line">查询数据库</span><br><span class="line">    ↓</span><br><span class="line">返回数据给 Controller</span><br><span class="line">    ↓</span><br><span class="line">返回 JSON 给前端</span><br></pre></td></tr></tbody></table></figure>
+
+
+
+<h2><span id="%F0%9F%93%9D-controller-%E6%98%AF%E5%A6%82%E4%BD%95%E5%B7%A5%E4%BD%9C%E7%9A%84">📝 Controller 是如何工作的？</span></h2><h3><span id="%E7%9C%8B%E8%BF%99%E4%B8%AA-cameracontrollerjava">看这个 <code>CameraController.java</code>：</span></h3><figure class="highlight java"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@RestController</span>                          <span class="comment">// 声明这是一个REST控制器</span></span><br><span class="line"><span class="meta">@RequestMapping("/cameras")</span>             <span class="comment">// 所有接口都以 /cameras 开头</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">CameraController</span> {</span><br><span class="line"></span><br><span class="line">    <span class="meta">@Autowired</span></span><br><span class="line">    <span class="keyword">private</span> CameraService cameraService;  <span class="comment">// 注入服务层</span></span><br><span class="line"></span><br><span class="line">    <span class="meta">@GetMapping</span>                           <span class="comment">// GET 请求</span></span><br><span class="line">    <span class="keyword">public</span> ResponseEntity&lt;List&lt;Camera&gt;&gt; <span class="title function_">getList</span><span class="params">(...)</span> { ... }</span><br><span class="line"></span><br><span class="line">    <span class="meta">@GetMapping("/{id}")</span>                  <span class="comment">// GET /cameras/1</span></span><br><span class="line">    <span class="keyword">public</span> ResponseEntity&lt;Camera&gt; <span class="title function_">getById</span><span class="params">(<span class="meta">@PathVariable</span> Long id)</span> { ... }</span><br><span class="line"></span><br><span class="line">    <span class="meta">@PostMapping</span>                          <span class="comment">// POST 请求</span></span><br><span class="line">    <span class="keyword">public</span> ResponseEntity&lt;Camera&gt; <span class="title function_">add</span><span class="params">(<span class="meta">@RequestBody</span> Camera camera)</span> { ... }</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+
+<h3><span id="%F0%9F%8C%90-%E5%89%8D%E7%AB%AF%E5%A6%82%E4%BD%95%E8%B0%83%E7%94%A8">🌐 前端如何调用？</span></h3><table>
+<thead>
+<tr>
+<th>前端请求</th>
+<th>对应 Controller 方法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>GET /api/cameras</code></td>
+<td><code>getList()</code></td>
+<td>获取所有摄像头</td>
+</tr>
+<tr>
+<td><code>GET /api/cameras/1</code></td>
+<td><code>getById(1)</code></td>
+<td>获取ID为1的摄像头</td>
+</tr>
+<tr>
+<td><code>POST /api/cameras</code></td>
+<td><code>add(camera)</code></td>
+<td>添加新摄像头</td>
+</tr>
+</tbody></table>
+<hr>
+<h2><span id="3%EF%B8%8F%E2%83%A3-%E4%B8%8E%E5%89%8D%E7%AB%AF%E5%AF%B9%E6%8E%A5%E9%9C%80%E8%A6%81%E6%8F%90%E4%BE%9B%E4%BB%80%E4%B9%88">3️⃣ 与前端对接需要提供什么？</span></h2><h3><span id="%F0%9F%93%8B-%E5%89%8D%E7%AB%AF%E5%AF%B9%E6%8E%A5%E6%B8%85%E5%8D%95">📋 前端对接清单</span></h3><h4><span id="1-api-%E6%96%87%E6%A1%A3%E6%9C%80%E9%87%8D%E8%A6%81">1. <strong>API 文档</strong>（最重要）</span></h4><p>告诉前端：</p>
+<ul>
+<li>接口地址是什么</li>
+<li>请求方法（GET/POST/PUT/DELETE）</li>
+<li>需要什么参数</li>
+<li>返回什么数据</li>
+</ul>
+<h4><span id="2-controller-%E6%96%87%E4%BB%B6">2. <strong>Controller 文件</strong></span></h4><p>所有 <code>controller/</code> 目录下的文件就是前端要调用的接口！</p>
+<h3><span id="%F0%9F%93%8A-%E6%89%80%E6%9C%89-controller-%E6%80%BB%E8%A7%88">📊 所有 Controller 总览</span></h3><table>
+<thead>
+<tr>
+<th>Controller</th>
+<th>文件名</th>
+<th>功能</th>
+<th>前端需要调用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>认证</strong></td>
+<td><code>AuthController.java</code></td>
+<td>登录、注册、获取用户信息</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><strong>摄像头</strong></td>
+<td><code>CameraController.java</code></td>
+<td>摄像头管理、直播流</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><strong>可疑行为</strong></td>
+<td><code>BehaviorController.java</code></td>
+<td>行为记录、实时推送</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><strong>告警</strong></td>
+<td><code>AlertController.java</code></td>
+<td>告警管理、处理</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><strong>数据分析</strong></td>
+<td><code>AnalyticsController.java</code></td>
+<td>统计数据、热力图</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><strong>系统配置</strong></td>
+<td><code>ConfigController.java</code></td>
+<td>告警设置</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><strong>边缘设备</strong></td>
+<td><code>EdgeController.java</code></td>
+<td>控制边缘设备</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><strong>SSE推送</strong></td>
+<td><code>SseController.java</code></td>
+<td>服务器推送事件</td>
+<td>✅</td>
+</tr>
+</tbody></table>
+<hr>
+<h2><span id="4%EF%B8%8F%E2%83%A3-%E7%BB%99%E5%89%8D%E7%AB%AF%E7%9A%84-api-%E5%BF%AB%E9%80%9F%E5%8F%82%E8%80%83">4️⃣ 给前端的 API 快速参考</span></h2><p>让我创建一个简单的 API 参考表：</p>
+<h3><span id="%F0%9F%94%91-%E8%AE%A4%E8%AF%81%E7%9B%B8%E5%85%B3%E5%89%8D%E7%AB%AF%E9%A6%96%E5%85%88%E9%9C%80%E8%A6%81%E8%BF%99%E4%B8%AA">🔑 认证相关（前端首先需要这个）</span></h3><h2><span id="%F0%9F%8E%AF-%E6%80%BB%E7%BB%93">🎯 总结</span></h2><h3><span id="1%EF%B8%8F%E2%83%A3-%E6%9C%80%E6%A0%B8%E5%BF%83%E7%9A%84%E4%BB%A3%E7%A0%81%E5%9C%A8%E5%93%AA%E9%87%8C">1️⃣ 最核心的代码在哪里？</span></h3><p><strong><code>controller/</code> 目录</strong> - 这是与前端对接的核心！</p>
+<h3><span id="2%EF%B8%8F%E2%83%A3-%E5%89%8D%E7%AB%AF%E5%AF%B9%E6%8E%A5%E9%9C%80%E8%A6%81%E4%BB%80%E4%B9%88">2️⃣ 前端对接需要什么？</span></h3><table>
+<thead>
+<tr>
+<th>提供物</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Controller 文件</strong></td>
+<td><code>controller/</code> 下的所有文件</td>
+</tr>
+<tr>
+<td><strong>Entity 类</strong></td>
+<td><code>entity/</code> 下的实体类（告诉前端数据结构）</td>
+</tr>
+<tr>
+<td><strong>API 文档</strong></td>
+<td>告诉前端怎么调用</td>
+</tr>
+</tbody></table>
+<h3><span id="3%EF%B8%8F%E2%83%A3-controller-%E6%98%AF%E6%80%8E%E4%B9%88%E8%A2%AB%E8%B0%83%E7%94%A8%E7%9A%84">3️⃣ Controller 是怎么被调用的？</span></h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">前端发起 HTTP 请求</span><br><span class="line">    ↓</span><br><span class="line">Spring Boot 根据 URL 找到对应的 Controller</span><br><span class="line">    ↓</span><br><span class="line">执行 Controller 方法</span><br><span class="line">    ↓</span><br><span class="line">调用 Service 处理业务</span><br><span class="line">    ↓</span><br><span class="line">返回 JSON 给前端</span><br></pre></td></tr></tbody></table></figure>
+
+<h3><span id="4%EF%B8%8F%E2%83%A3-%E5%89%8D%E7%AB%AF%E8%B0%83%E7%94%A8%E7%A4%BA%E4%BE%8B">4️⃣ 前端调用示例</span></h3><p>**前端调用流程：</p>
+<figure class="highlight javascript"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 1. 先登录</span></span><br><span class="line"><span class="variable constant_">POST</span> /api/auth/login</span><br><span class="line">{</span><br><span class="line">  <span class="string">"username"</span>: <span class="string">"admin"</span>,</span><br><span class="line">  <span class="string">"password"</span>: <span class="string">"123456"</span></span><br><span class="line">}</span><br><span class="line"><span class="comment">// 返回：{ "token": "xxx" }</span></span><br><span class="line"></span><br><span class="line"><span class="comment">// 2. 后续请求带上 Token</span></span><br><span class="line"><span class="variable constant_">GET</span> /api/cameras</span><br><span class="line"><span class="title class_">Header</span>: <span class="title class_">Authorization</span>: <span class="title class_">Bearer</span> xxx</span><br><span class="line"></span><br><span class="line"><span class="comment">// 3. 获取告警列表</span></span><br><span class="line"><span class="variable constant_">GET</span> /api/alerts</span><br><span class="line"><span class="title class_">Header</span>: <span class="title class_">Authorization</span>: <span class="title class_">Bearer</span> xxx</span><br></pre></td></tr></tbody></table></figure>
+
+</body></html>
+	</article>
+
+	 
+    <div class="kira-post-copyright">
+        <strong>本文作者：</strong>heyu-233<br>
+        <strong>本文链接：</strong><a href="http://example.com/2026/02/20/%E5%90%8E%E7%AB%AF%E9%A1%B9%E7%9B%AE%E5%9F%BA%E6%9C%AC%E4%BF%A1%E6%81%AF/" title="http:&#x2F;&#x2F;example.com&#x2F;2026&#x2F;02&#x2F;20&#x2F;后端项目基本信息&#x2F;" target="_blank" rel="noopener">http:&#x2F;&#x2F;example.com&#x2F;2026&#x2F;02&#x2F;20&#x2F;后端项目基本信息&#x2F;</a><br>
+        
+            <strong>版权声明：</strong>本文采用 <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/cn/deed.zh" target="_blank">CC BY-NC-SA 3.0 CN</a> 协议进行许可
+        
+    </div>
+
+  
+	<div class="kira-post-nav">
+		<nav class="post-nav">
+			      
+			<!-- 先找到与当前文字相同的目录 -->
+			      
+			<!-- 在找到当前文章所在的 index -->
+			    
+			<!-- 上一篇文章 -->
+			<div class="old">
+				<span>上一章</span>
+				<a href="/2026/02/20/hello-world/"> Hello World</a>
+			</div>
+			              
+		</nav>
+	</div>
+	
+	<div class="kira-post-meta kira-rainbow">
+		
+			<a class="kirafont icon-container-fill -link" href="/categories/%E5%89%8D%E5%90%8E%E7%AB%AF%E7%B3%BB%E7%BB%9F/">前后端系统</a>
+		
+		
+			<a class="kirafont icon-tag-fill -none-link" href="/tags/http/" rel="tag">http</a> <a class="kirafont icon-tag-fill -none-link" href="/tags/java/" rel="tag">java</a> <a class="kirafont icon-tag-fill -none-link" href="/tags/mqtt/" rel="tag">mqtt</a>
+		
+	</div>
+	
+	<div class="kira-post-footer">
+		
+
+		
+	<div class="giscus"></div>
+  
+    <script src="https://giscus.app/client.js"
+      data-repo="-your github username-/-your giscus repo-"
+      data-repo-id="-your giscus repo ID-"
+      data-category="Announcements"
+      data-category-id="-giscus category id-"
+      data-mapping="pathname"
+      data-strict="0"
+      data-reactions-enabled="1"
+      data-emit-metadata="0"
+      data-input-position="top"
+      data-theme="light"
+      data-lang="en"
+      data-loading="lazy"
+      crossorigin="anonymous"
+      async  
+    ></script>
+  
+
+	</div>
+	
+</div>
+
+				</div>
+			</div>
+			<div class="kira-right-column">
+	<a onclick="document.querySelector('#kira-top-header').scrollIntoView({behavior: 'smooth'});" class="kira-backtotop" aria-label="回到顶部" title="回到顶部">
+		<button class="mdui-fab mdui-ripple">
+			<i class="kirafont icon-caret-up"></i>
+		</button>
+	</a>
+</div>
+
+		</div>
+	</body>
+</html>

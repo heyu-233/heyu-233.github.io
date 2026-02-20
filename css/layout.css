@@ -39,6 +39,7 @@ figure.highlight table tbody tr td.code pre *::selection {
   top: 0;
   left: 0;
   z-index: -1;
+  background-color: #333;
 }
 .kira-header {
   height: 0;
