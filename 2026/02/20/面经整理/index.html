@@ -84,9 +84,9 @@
 		</a>
 	</div>
 	<div class="kira-count">
-		<div><span>文章</span>4</div>
-		<div><span>标签</span>7</div>
-		<div><span>分类</span>3</div>
+		<div><span>文章</span>6</div>
+		<div><span>标签</span>9</div>
+		<div><span>分类</span>4</div>
 	</div>
 	<div class="kira-list">
 		
@@ -237,7 +237,14 @@
             <a class="category-list-link" href="/categories/前后端系统/">
               前后端系统
             </a>
-            <span class="category-list-count">2</span>
+            <span class="category-list-count">3</span>
+          </li>
+        
+          <li class="category-list-item">
+            <a class="category-list-link" href="/categories/算法/">
+              算法
+            </a>
+            <span class="category-list-count">1</span>
           </li>
         
           <li class="category-list-item">
@@ -262,7 +269,7 @@
 			
 	<div class="kira-widget-wrap">
 		<div id="randomtagcloud" class="kira-widget tagcloud kira-rainbow">
-			<a href="/tags/c/" style="font-size: 20px;">c</a> <a href="/tags/c/" style="font-size: 10px;">c++</a> <a href="/tags/http/" style="font-size: 10px;">http</a> <a href="/tags/java/" style="font-size: 10px;">java</a> <a href="/tags/mqtt/" style="font-size: 20px;">mqtt</a> <a href="/tags/vue/" style="font-size: 10px;">vue</a> <a href="/tags/%E9%9D%A2%E8%AF%95/" style="font-size: 20px;">面试</a>
+			<a href="/tags/c/" style="font-size: 20px;">c</a> <a href="/tags/c/" style="font-size: 20px;">c++</a> <a href="/tags/http/" style="font-size: 10px;">http</a> <a href="/tags/java/" style="font-size: 10px;">java</a> <a href="/tags/leetcode/" style="font-size: 10px;">leetcode</a> <a href="/tags/mqtt/" style="font-size: 20px;">mqtt</a> <a href="/tags/vue/" style="font-size: 20px;">vue</a> <a href="/tags/%E5%89%8D%E7%AB%AF/" style="font-size: 10px;">前端</a> <a href="/tags/%E9%9D%A2%E8%AF%95/" style="font-size: 20px;">面试</a>
 		</div>
 		
 	</div>
@@ -275,7 +282,7 @@
 			文章归档
 		</h3>
 		<div class="kira-widget">
-			<ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/">2026</a><span class="archive-list-count">4</span></li></ul>
+			<ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/">2026</a><span class="archive-list-count">6</span></li></ul>
 		</div>
 	</div>
 
@@ -363,8 +370,8 @@
 		
 		<div class="kira-post-meta kira-rainbow" style="margin:10px 0!important;">
 			<a><i class="kirafont icon-calendar-fill"></i>2026年02月20日</a>
-			<a><i class="kirafont icon-edit-fill"></i>12.5k 字</a>
-			<a><i class="kirafont icon-time-circle-fill"></i>大概 52 分钟</a>
+			<a><i class="kirafont icon-edit-fill"></i>15.1k 字</a>
+			<a><i class="kirafont icon-time-circle-fill"></i>大概 64 分钟</a>
 		</div>
 		<html><head></head><body><h1><span id="11-%E8%BF%9B%E7%A8%8B%E7%BA%BF%E7%A8%8B">1.1 进程线程</span></h1><h2><span id="111-%E4%BB%80%E4%B9%88%E6%98%AF%E8%BF%9B%E7%A8%8B%E7%BA%BF%E7%A8%8B%E5%BD%BC%E6%AD%A4%E6%9C%89%E4%BB%80%E4%B9%88%E5%8C%BA%E5%88%AB-%E2%AD%90%E2%AD%90%E2%AD%90%E2%AD%90%E2%AD%90">1.1.1 什么是进程、线程，彼此有什么区别 ⭐⭐⭐⭐⭐</span></h2><h3><span id="%E6%A6%82%E5%BF%B5">概念</span></h3><ul>
 <li><strong>进程</strong>：操作系统<strong>资源分配的最小单位</strong>，是程序的一次执行实例，有独立的地址空间、文件描述符、内存等。</li>
@@ -1329,6 +1336,214 @@
 </ul>
 <hr>
 <h3><span id="326-%E4%B8%BA%E4%BB%80%E4%B9%88%E5%BB%BA%E7%AB%8B%E8%BF%9E%E6%8E%A5%E6%98%AF%E4%B8%89%E6%AC%A1%E6%8F%A1%E6%89%8B%E5%85%B3%E9%97%AD%E8%BF%9E%E6%8E%A5%E7%A1%AE%E6%98%AF%E5%9B%9B%E6%AC%A1%E6%8C%A5%E6%89%8B%E5%91%A2%E2%AD%90%E2%AD%90%E2%AD%90%E2%AD%90">3.2.6 为什么建立连接是三次握手，关闭连接确是四次挥手呢？⭐⭐⭐⭐</span></h3><p>建立连接时，服务端在收到客户端的 SYN 后，可以立即将 SYN 和 ACK 合并在一个报文段中发送（因为服务端没有数据要发送，且状态同步），所以只需要三次握手。而关闭连接时，当主动方发送 FIN 后，被动方可能还有数据要发送，不能立即关闭，所以必须先回复 ACK 确认 FIN，待数据发送完后再发送 FIN。因此 ACK 和 FIN 一般分开发送，导致需要四次挥手。如果被动方也没有数据要发送，理论上可以将 FIN 和 ACK 合并（即延迟发送 FIN 直到数据发完），但多数实现仍分开，因为 ACK 是必须立即回复的，而 FIN 需要等应用程序调用关闭。所以实际场景中通常是四次。</p>
+<h2><span id="41-%E6%8E%92%E5%BA%8F%E7%AE%97%E6%B3%95">4.1 排序算法</span></h2><h3><span id="411-%E5%90%84%E7%A7%8D%E6%8E%92%E5%BA%8F%E7%AE%97%E6%B3%95%E7%9A%84%E6%97%B6%E9%97%B4%E7%A9%BA%E9%97%B4%E5%A4%8D%E6%9D%82%E5%BA%A6%E7%A8%B3%E5%AE%9A%E6%80%A7-%E2%AD%90%E2%AD%90%E2%AD%90%E2%AD%90%E2%AD%90">4.1.1 各种排序算法的时间空间复杂度、稳定性 ⭐⭐⭐⭐⭐</span></h3><p>下表总结了常见排序算法的性能：</p>
+<table>
+<thead>
+<tr>
+<th>排序算法</th>
+<th>平均时间复杂度</th>
+<th>最好时间复杂度</th>
+<th>最坏时间复杂度</th>
+<th>空间复杂度</th>
+<th>稳定性</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>冒泡排序</td>
+<td>O(n²)</td>
+<td>O(n)</td>
+<td>O(n²)</td>
+<td>O(1)</td>
+<td>稳定</td>
+</tr>
+<tr>
+<td>选择排序</td>
+<td>O(n²)</td>
+<td>O(n²)</td>
+<td>O(n²)</td>
+<td>O(1)</td>
+<td>不稳定</td>
+</tr>
+<tr>
+<td>插入排序</td>
+<td>O(n²)</td>
+<td>O(n)</td>
+<td>O(n²)</td>
+<td>O(1)</td>
+<td>稳定</td>
+</tr>
+<tr>
+<td>希尔排序</td>
+<td>O(n log n) ~ O(n²)</td>
+<td>O(n log n)</td>
+<td>O(n²)</td>
+<td>O(1)</td>
+<td>不稳定</td>
+</tr>
+<tr>
+<td>归并排序</td>
+<td>O(n log n)</td>
+<td>O(n log n)</td>
+<td>O(n log n)</td>
+<td>O(n)</td>
+<td>稳定</td>
+</tr>
+<tr>
+<td>快速排序</td>
+<td>O(n log n)</td>
+<td>O(n log n)</td>
+<td>O(n²)</td>
+<td>O(log n) ~ O(n)</td>
+<td>不稳定</td>
+</tr>
+<tr>
+<td>堆排序</td>
+<td>O(n log n)</td>
+<td>O(n log n)</td>
+<td>O(n log n)</td>
+<td>O(1)</td>
+<td>不稳定</td>
+</tr>
+<tr>
+<td>计数排序</td>
+<td>O(n+k)</td>
+<td>O(n+k)</td>
+<td>O(n+k)</td>
+<td>O(k)</td>
+<td>稳定</td>
+</tr>
+<tr>
+<td>桶排序</td>
+<td>O(n+k)</td>
+<td>O(n)</td>
+<td>O(n²)</td>
+<td>O(n+k)</td>
+<td>稳定</td>
+</tr>
+<tr>
+<td>基数排序</td>
+<td>O(d(n+k))</td>
+<td>O(d(n+k))</td>
+<td>O(d(n+k))</td>
+<td>O(n+k)</td>
+<td>稳定</td>
+</tr>
+</tbody></table>
+<p>注：</p>
+<ul>
+<li><strong>稳定性</strong>：相等元素的相对顺序在排序后保持不变。</li>
+<li>希尔排序的时间复杂度依赖于增量序列，最坏可到 O(n²)。</li>
+<li>快速排序的空间复杂度主要是递归调用栈的消耗，平均 O(log n)，最坏 O(n)。</li>
+</ul>
+<hr>
+<h3><span id="412-%E5%90%84%E7%A7%8D%E6%8E%92%E5%BA%8F%E7%AE%97%E6%B3%95%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E6%9C%89%E6%9C%80%E5%A5%BD%E6%83%85%E5%86%B5%E6%9C%80%E5%9D%8F%E6%83%85%E5%86%B5%E5%B0%A4%E5%85%B6%E6%98%AF%E5%BF%AB%E6%8E%92-%E2%AD%90%E2%AD%90%E2%AD%90%E2%AD%90">4.1.2 各种排序算法什么时候有最好情况、最坏情况（尤其是快排） ⭐⭐⭐⭐</span></h3><ul>
+<li><p><strong>冒泡排序</strong>：</p>
+<ul>
+<li>最好情况：输入数组已经有序，只需一趟扫描即可完成，比较次数 n-1，交换次数 0。</li>
+<li>最坏情况：输入数组逆序，每趟都要交换，比较和交换次数均为 n(n-1)/2。</li>
+</ul>
+</li>
+<li><p><strong>选择排序</strong>：</p>
+<ul>
+<li>最好/最坏情况：无论输入顺序如何，都要进行 n-1 趟选择，每趟扫描剩余部分找最小值，比较次数固定为 n(n-1)/2，因此最好和最坏一样 O(n²)。但若考虑移动次数，最好情况（有序）下移动 0 次，最坏移动 n 次。</li>
+</ul>
+</li>
+<li><p><strong>插入排序</strong>：</p>
+<ul>
+<li>最好情况：数组已有序，每趟只需比较一次，共 n-1 次比较，0 次移动，时间复杂度 O(n)。</li>
+<li>最坏情况：数组逆序，每趟需要比较和移动 i 次，总比较和移动次数约为 n²/2。</li>
+</ul>
+</li>
+<li><p><strong>希尔排序</strong>：</p>
+<ul>
+<li>最好情况：取决于增量序列，当增量序列选择合适时，最好情况可接近 O(n log n)。</li>
+<li>最坏情况：若增量序列设计不佳，最坏可达 O(n²)。例如使用希尔增量（n/2, n/4, …）时，最坏为 O(n²)。</li>
+</ul>
+</li>
+<li><p><strong>归并排序</strong>：</p>
+<ul>
+<li>最好/最坏情况：无论输入顺序如何，归并排序总是将数组分成两半递归排序再合并，比较次数略有差异，但时间复杂度始终为 O(n log n)。最好情况（已有序）时，合并过程中比较次数较少，但整体仍为 O(n log n)。</li>
+</ul>
+</li>
+<li><p><strong>快速排序</strong>：</p>
+<ul>
+<li>最好情况：每次选取的基准都能将数组均匀划分，递归深度 log n，每层处理 n 个元素，时间复杂度 O(n log n)。通常当基准选择接近中位数时达到最好。</li>
+<li>最坏情况：每次划分都极不平衡，例如基准是最小或最大元素，导致一个子序列为空，另一个为 n-1，递归深度 n，时间复杂度 O(n²)。常见于数组已有序且基准固定选择首元素或尾元素时。</li>
+</ul>
+</li>
+<li><p><strong>堆排序</strong>：</p>
+<ul>
+<li>最好/最坏情况：建堆和调整堆的过程比较次数与元素初始顺序有关，但整体时间复杂度始终为 O(n log n)，最好和最坏差别不大。</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3><span id="413-%E5%86%92%E6%B3%A1%E6%8E%92%E5%BA%8F-%E2%AD%90%E2%AD%90%E2%AD%90%E2%AD%90">4.1.3 冒泡排序 ⭐⭐⭐⭐</span></h3><p><strong>原理</strong>：重复遍历数组，比较相邻元素，若顺序错误则交换，每趟将最大（或最小）元素“冒泡”到末尾。经过 n-1 趟后数组有序。</p>
+<p><strong>优化</strong>：设置标志位，若某趟没有发生交换，说明数组已有序，可提前结束。</p>
+<p><strong>代码示例</strong>（升序）：</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="type">void</span> <span class="title">bubbleSort</span><span class="params">(vector&lt;<span class="type">int</span>&gt;&amp; arr)</span> </span>{</span><br><span class="line">    <span class="type">int</span> n = arr.<span class="built_in">size</span>();</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; n<span class="number">-1</span>; ++i) {</span><br><span class="line">        <span class="type">bool</span> swapped = <span class="literal">false</span>;</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> j = <span class="number">0</span>; j &lt; n-i<span class="number">-1</span>; ++j) {</span><br><span class="line">            <span class="keyword">if</span> (arr[j] &gt; arr[j<span class="number">+1</span>]) {</span><br><span class="line">                <span class="built_in">swap</span>(arr[j], arr[j<span class="number">+1</span>]);</span><br><span class="line">                swapped = <span class="literal">true</span>;</span><br><span class="line">            }</span><br><span class="line">        }</span><br><span class="line">        <span class="keyword">if</span> (!swapped) <span class="keyword">break</span>;</span><br><span class="line">    }</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+
+<p><strong>时间复杂度</strong>：O(n²) 平均，O(n) 最好（优化后）。<strong>空间复杂度</strong>：O(1)。<strong>稳定性</strong>：稳定（相邻交换不改变相等元素相对顺序）。</p>
+<hr>
+<h3><span id="414-%E9%80%89%E6%8B%A9%E6%8E%92%E5%BA%8F-%E2%AD%90%E2%AD%90%E2%AD%90%E2%AD%90">4.1.4 选择排序 ⭐⭐⭐⭐</span></h3><p><strong>原理</strong>：每一趟从待排序的元素中选出最小（或最大）的一个元素，放在序列的起始位置，直到全部排完。</p>
+<p><strong>代码示例</strong>（升序）：</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="type">void</span> <span class="title">selectionSort</span><span class="params">(vector&lt;<span class="type">int</span>&gt;&amp; arr)</span> </span>{</span><br><span class="line">    <span class="type">int</span> n = arr.<span class="built_in">size</span>();</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; n<span class="number">-1</span>; ++i) {</span><br><span class="line">        <span class="type">int</span> minIdx = i;</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> j = i<span class="number">+1</span>; j &lt; n; ++j) {</span><br><span class="line">            <span class="keyword">if</span> (arr[j] &lt; arr[minIdx]) minIdx = j;</span><br><span class="line">        }</span><br><span class="line">        <span class="keyword">if</span> (minIdx != i) <span class="built_in">swap</span>(arr[i], arr[minIdx]);</span><br><span class="line">    }</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+
+<p><strong>时间复杂度</strong>：始终 O(n²)。<strong>空间复杂度</strong>：O(1)。<strong>稳定性</strong>：不稳定（例如 [5, 5, 2] 第一次将第一个 5 与 2 交换，导致两个 5 相对顺序改变）。</p>
+<hr>
+<h3><span id="415-%E6%8F%92%E5%85%A5%E6%8E%92%E5%BA%8F-%E2%AD%90%E2%AD%90%E2%AD%90%E2%AD%90">4.1.5 插入排序 ⭐⭐⭐⭐</span></h3><p><strong>原理</strong>：将数组分为已排序和未排序两部分，初始已排序部分只有第一个元素。每次从未排序部分取出第一个元素，插入到已排序部分的合适位置。</p>
+<p><strong>代码示例</strong>（升序）：</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="type">void</span> <span class="title">insertionSort</span><span class="params">(vector&lt;<span class="type">int</span>&gt;&amp; arr)</span> </span>{</span><br><span class="line">    <span class="type">int</span> n = arr.<span class="built_in">size</span>();</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">1</span>; i &lt; n; ++i) {</span><br><span class="line">        <span class="type">int</span> key = arr[i];</span><br><span class="line">        <span class="type">int</span> j = i - <span class="number">1</span>;</span><br><span class="line">        <span class="keyword">while</span> (j &gt;= <span class="number">0</span> &amp;&amp; arr[j] &gt; key) {</span><br><span class="line">            arr[j<span class="number">+1</span>] = arr[j];</span><br><span class="line">            --j;</span><br><span class="line">        }</span><br><span class="line">        arr[j<span class="number">+1</span>] = key;</span><br><span class="line">    }</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+
+<p><strong>时间复杂度</strong>：O(n²) 平均，O(n) 最好。<strong>空间复杂度</strong>：O(1)。<strong>稳定性</strong>：稳定（插入时遇到相等元素则放在其后）。</p>
+<hr>
+<h3><span id="416-%E5%B8%8C%E5%B0%94%E6%8E%92%E5%BA%8F-%E2%AD%90%E2%AD%90%E2%AD%90%E2%AD%90">4.1.6 希尔排序 ⭐⭐⭐⭐</span></h3><p><strong>原理</strong>：插入排序的改进，通过将数组按一定增量分组，对每组进行插入排序，然后逐步减小增量，最后增量为 1 时进行直接插入排序。目的是让元素能快速移动到大致位置，减少移动次数。</p>
+<p><strong>增量序列</strong>：常用希尔增量（n/2, n/4, …, 1），但效率不是最优；还有 Hibbard 增量、Sedgewick 增量等。</p>
+<p><strong>代码示例</strong>（升序，使用希尔增量）：</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="type">void</span> <span class="title">shellSort</span><span class="params">(vector&lt;<span class="type">int</span>&gt;&amp; arr)</span> </span>{</span><br><span class="line">    <span class="type">int</span> n = arr.<span class="built_in">size</span>();</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> gap = n/<span class="number">2</span>; gap &gt; <span class="number">0</span>; gap /= <span class="number">2</span>) {</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> i = gap; i &lt; n; ++i) {</span><br><span class="line">            <span class="type">int</span> temp = arr[i];</span><br><span class="line">            <span class="type">int</span> j;</span><br><span class="line">            <span class="keyword">for</span> (j = i; j &gt;= gap &amp;&amp; arr[j-gap] &gt; temp; j -= gap) {</span><br><span class="line">                arr[j] = arr[j-gap];</span><br><span class="line">            }</span><br><span class="line">            arr[j] = temp;</span><br><span class="line">        }</span><br><span class="line">    }</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+
+<p><strong>时间复杂度</strong>：取决于增量序列，平均 O(n log n) ~ O(n^(3/2))，最坏 O(n²)。<strong>空间复杂度</strong>：O(1)。<strong>稳定性</strong>：不稳定（分组插入可能打乱相等元素顺序）。</p>
+<hr>
+<h3><span id="417-%E5%BD%92%E5%B9%B6%E6%8E%92%E5%BA%8F-%E2%AD%90%E2%AD%90%E2%AD%90%E2%AD%90">4.1.7 归并排序 ⭐⭐⭐⭐</span></h3><p><strong>原理</strong>：采用分治法，将数组递归分成两半，分别排序，然后合并两个有序子数组。合并时需额外空间。</p>
+<p><strong>代码示例</strong>（递归实现）：</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="type">void</span> <span class="title">merge</span><span class="params">(vector&lt;<span class="type">int</span>&gt;&amp; arr, <span class="type">int</span> left, <span class="type">int</span> mid, <span class="type">int</span> right)</span> </span>{</span><br><span class="line">    <span class="type">int</span> n1 = mid - left + <span class="number">1</span>, n2 = right - mid;</span><br><span class="line">    <span class="function">vector&lt;<span class="type">int</span>&gt; <span class="title">L</span><span class="params">(n1)</span>, <span class="title">R</span><span class="params">(n2)</span></span>;</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; n1; ++i) L[i] = arr[left + i];</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> j = <span class="number">0</span>; j &lt; n2; ++j) R[j] = arr[mid + <span class="number">1</span> + j];</span><br><span class="line">    <span class="type">int</span> i = <span class="number">0</span>, j = <span class="number">0</span>, k = left;</span><br><span class="line">    <span class="keyword">while</span> (i &lt; n1 &amp;&amp; j &lt; n2) {</span><br><span class="line">        <span class="keyword">if</span> (L[i] &lt;= R[j]) arr[k++] = L[i++];</span><br><span class="line">        <span class="keyword">else</span> arr[k++] = R[j++];</span><br><span class="line">    }</span><br><span class="line">    <span class="keyword">while</span> (i &lt; n1) arr[k++] = L[i++];</span><br><span class="line">    <span class="keyword">while</span> (j &lt; n2) arr[k++] = R[j++];</span><br><span class="line">}</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">mergeSort</span><span class="params">(vector&lt;<span class="type">int</span>&gt;&amp; arr, <span class="type">int</span> left, <span class="type">int</span> right)</span> </span>{</span><br><span class="line">    <span class="keyword">if</span> (left &lt; right) {</span><br><span class="line">        <span class="type">int</span> mid = left + (right - left) / <span class="number">2</span>;</span><br><span class="line">        <span class="built_in">mergeSort</span>(arr, left, mid);</span><br><span class="line">        <span class="built_in">mergeSort</span>(arr, mid<span class="number">+1</span>, right);</span><br><span class="line">        <span class="built_in">merge</span>(arr, left, mid, right);</span><br><span class="line">    }</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+
+<p><strong>时间复杂度</strong>：始终 O(n log n)。<strong>空间复杂度</strong>：O(n)（需要辅助数组）。<strong>稳定性</strong>：稳定（合并时左边优先）。</p>
+<hr>
+<h3><span id="418-%E5%BF%AB%E9%80%9F%E6%8E%92%E5%BA%8F-%E2%AD%90%E2%AD%90%E2%AD%90%E2%AD%90%E2%AD%90">4.1.8 快速排序 ⭐⭐⭐⭐⭐</span></h3><p><strong>原理</strong>：采用分治法，选择一个基准（pivot），通过一趟排序将数组分为两部分，左边小于等于基准，右边大于等于基准（具体实现可能不同），然后递归排序左右两部分。</p>
+<p><strong>代码示例</strong>（升序，使用洛穆托分区）：</p>
+<figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="type">int</span> <span class="title">partition</span><span class="params">(vector&lt;<span class="type">int</span>&gt;&amp; arr, <span class="type">int</span> low, <span class="type">int</span> high)</span> </span>{</span><br><span class="line">    <span class="type">int</span> pivot = arr[high]; <span class="comment">// 选最后一个元素为基准</span></span><br><span class="line">    <span class="type">int</span> i = low - <span class="number">1</span>; <span class="comment">// 小于基准的区域的右边界</span></span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> j = low; j &lt; high; ++j) {</span><br><span class="line">        <span class="keyword">if</span> (arr[j] &lt; pivot) {</span><br><span class="line">            ++i;</span><br><span class="line">            <span class="built_in">swap</span>(arr[i], arr[j]);</span><br><span class="line">        }</span><br><span class="line">    }</span><br><span class="line">    <span class="built_in">swap</span>(arr[i<span class="number">+1</span>], arr[high]);</span><br><span class="line">    <span class="keyword">return</span> i<span class="number">+1</span>;</span><br><span class="line">}</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">quickSort</span><span class="params">(vector&lt;<span class="type">int</span>&gt;&amp; arr, <span class="type">int</span> low, <span class="type">int</span> high)</span> </span>{</span><br><span class="line">    <span class="keyword">if</span> (low &lt; high) {</span><br><span class="line">        <span class="type">int</span> pi = <span class="built_in">partition</span>(arr, low, high);</span><br><span class="line">        <span class="built_in">quickSort</span>(arr, low, pi<span class="number">-1</span>);</span><br><span class="line">        <span class="built_in">quickSort</span>(arr, pi<span class="number">+1</span>, high);</span><br><span class="line">    }</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
+
+<p><strong>优化方法</strong>：</p>
+<ul>
+<li>三数取中（选择首、中、尾三个元素的中值作为基准）避免最坏情况。</li>
+<li>随机选取基准。</li>
+<li>当子数组较小时改用插入排序。</li>
+<li>递归改为迭代（使用栈）防止栈溢出。</li>
+</ul>
+<p><strong>时间复杂度</strong>：平均 O(n log n)，最坏 O(n²)。<strong>空间复杂度</strong>：递归栈平均 O(log n)，最坏 O(n)。<strong>稳定性</strong>：不稳定（分区时交换可能改变相等元素顺序）。</p>
+<hr>
+<h3><span id="419-%E5%BF%AB%E6%8E%92%E7%9A%84partition%E5%87%BD%E6%95%B0%E4%B8%8E%E5%BD%92%E5%B9%B6%E7%9A%84merge%E5%87%BD%E6%95%B0-%E2%AD%90%E2%AD%90%E2%AD%90">4.1.9 快排的partition函数与归并的Merge函数 ⭐⭐⭐</span></h3><p><strong>快排的 partition 函数</strong>：</p>
+<ul>
+<li><strong>作用</strong>：将数组的一部分重新排列，使得基准元素处于最终排序位置，且左边元素都小于等于基准，右边元素都大于等于基准。</li>
+<li><strong>常见实现</strong>：<ul>
+<li><strong>洛穆托分区</strong>（Lomuto）：选择最后一个元素为基准，用 i 指向小于基准的区域的末尾，遍历 j 从 low 到 high-1，若 arr[j] &lt; pivot，则 i++ 并交换 arr[i] 和 arr[j]。最后将基准交换到 i+1 位置。</li>
+<li><strong>霍尔分区</strong>（Hoare）：选择第一个元素为基准，使用两个指针从两端向中间扫描，交换逆序对，最后将基准放到正确位置。效率通常高于洛穆托，但实现稍复杂。</li>
+</ul>
+</li>
+<li><strong>返回值</strong>：基准最终位置的索引。</li>
+</ul>
+<p><strong>归并的 merge 函数</strong>：</p>
+<ul>
+<li><strong>作用</strong>：将两个已经有序的子数组合并成一个有序的数组。</li>
+<li><strong>实现</strong>：需要额外空间存放合并结果，然后复制回原数组。通常使用两个指针分别指向两个子数组的起始位置，比较大小，将较小者放入临时数组，直到一个子数组耗尽，再将另一个剩余部分拷贝过去。</li>
+<li><strong>特点</strong>：稳定，但需要 O(n) 额外空间。</li>
+</ul>
+<p>两者对比：</p>
+<ul>
+<li>partition 是就地重排（通过交换），不需要额外数组；merge 需要额外空间。</li>
+<li>partition 将数组分成两部分，但两部分不一定有序；merge 将两个有序数组合并成一个有序数组。</li>
+</ul>
 </body></html>
 	</article>
 
@@ -1344,7 +1559,7 @@
   
 	<div class="kira-post-nav">
 		<nav class="post-nav">
-			          
+			              
 			<!-- 先找到与当前文字相同的目录 -->
 			   
 			<!-- 在找到当前文章所在的 index -->
